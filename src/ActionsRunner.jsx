@@ -35,13 +35,14 @@ export default function ActionsRunner({ post, onChange, mine = false }) {
   return (
     <div className="tests actions-box">
       <div className="muted small">
-        ⚙️ GitHub Actions challenge: fork the skeleton, make its workflows pass, then submit your fork.
+        ⚙️ GitHub Actions challenge: fork the skeleton, make its workflows pass, then submit your fork. (Forks need Actions enabled once in their Actions tab.)
         Every check run on the commit must succeed.
       </div>
       {skeleton && (
         <div className="draft-row">
           <a className="btn small" href={skeleton} target="_blank" rel="noreferrer">📦 Skeleton repo</a>
           <a className="btn primary small" href={`${skeleton.replace(/\/$/, '')}/fork`} target="_blank" rel="noreferrer">🍴 Fork on GitHub</a>
+          <a className="btn small" href={`${skeleton.replace(/\/$/, '')}/generate`} target="_blank" rel="noreferrer">📋 Use as template</a>
         </div>
       )}
       {!mine && <>
