@@ -93,7 +93,7 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
       <div className="actions">
         <button className={`icon ${liked ? 'liked' : ''} ${pop ? 'pop' : ''}`} onClick={toggleLike}>{liked ? '♥' : '♡'} {post.like_count}</button>
         {!live && <button className="icon" onClick={toggleComments}>💬 {post.comment_count}</button>}
-        <span className="muted small">🧠 {post.solved_count}/{post.attempt_count}명 정답</span>
+        <span className="muted small">🧠 제출 {post.attempt_count} · 정답 {post.solved_count}</span>
       </div>
 
       {!mine && !isSolved && (
