@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { supabase, imageUrl } from './supabase'
 import RichText from './RichText.jsx'
+import Scratchpad from './Scratchpad.jsx'
 
 function ago(ts) {
   const s = (Date.now() - new Date(ts)) / 1000
@@ -19,6 +20,7 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
   const [revealed, setRevealed] = useState(null)
   const [checkErr, setCheckErr] = useState('')
   const [pop, setPop] = useState(false)
+  const [pad, setPad] = useState(false)
   const mine = post.user_id === me.id
   const live = contestPhase === 'live'
 
@@ -91,9 +93,11 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
       <div className="actions">
         <button className={`icon ${liked ? 'liked' : ''} ${pop ? 'pop' : ''}`} onClick={toggleLike}>{liked ? '♥' : '♡'} {post.like_count}</button>
         {!live && <button className="icon" onClick={toggleComments}>💬 {post.comment_count}</button>}
+        <button className="icon" title="Scratchpad" onClick={() => setPad(!pad)}>📝</button>
         <span className="muted small">🧠 {post.attempt_count} tries · {post.solved_count} correct</span>
       </div>
 
+      {pad && <Scratchpad postId={post.id} />}
       {!mine && !isSolved && (
         <form className="guess" onSubmit={check}>
           <input className="mono" placeholder="What does it print?" value={guess} onChange={(e) => setGuess(e.target.value)} />

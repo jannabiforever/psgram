@@ -101,3 +101,9 @@ pre.code code { background: none; padding: 0; }
 .sub-no { color: #c62828; font-weight: 700; }
 .sub.fresh { animation: arrive .9s ease-out; }
 @keyframes arrive { from { transform: translateY(-10px); opacity: 0; background: #fff4c2; } 40% { opacity: 1; background: #fff4c2; } to { transform: none; background: transparent; } }
+.editor-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.editor-bar .chip { padding: 3px 9px; font-size: 12px; }
+.editor textarea { tab-size: 2; }
+.scratch { padding: 0 14px 12px; }
+.scratch textarea { margin-top: 0; background: #fffdf3; }
+.draft-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
