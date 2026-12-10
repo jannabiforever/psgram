@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { supabase, imageUrl } from './supabase'
 import RichText from './RichText.jsx'
 import Scratchpad from './Scratchpad.jsx'
+import TestRunner from './TestRunner.jsx'
 
 function ago(ts) {
   const s = (Date.now() - new Date(ts)) / 1000
@@ -109,7 +110,8 @@ export default function Post({ post, me, liked, solved, following, onChange, con
       </div>
 
       {pad && <Scratchpad postId={post.id} />}
-      {!mine && !isSolved && (
+      {!mine && !isSolved && post.kind === 'tests' && <TestRunner post={post} onChange={onChange} />}
+      {!mine && !isSolved && post.kind !== 'tests' && (
         <form className="guess" onSubmit={check}>
           <input className="mono" placeholder="What does it print?" value={guess} onChange={(e) => setGuess(e.target.value)} />
           <button className="btn primary">Check</button>
@@ -121,7 +123,7 @@ export default function Post({ post, me, liked, solved, following, onChange, con
           {result.correct ? <>🎉 Correct! <code>{result.answer}</code></> : '❌ Not quite. Try again!'}
         </div>
       )}
-      {!live && (mine || (result && !result.correct) || isSolved) && !result?.correct && (
+      {!live && post.kind !== 'tests' && (mine || (result && !result.correct) || isSolved) && !result?.correct && (
         <div className="reveal">
           {revealed == null
             ? <button className="btn ghost small" onClick={reveal}>Show answer</button>

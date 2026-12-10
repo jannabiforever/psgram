@@ -116,3 +116,15 @@ pre.code code { background: none; padding: 0; }
 .phase.private { background: #eef1ff; color: #3f51b5; }
 .invite { display: flex; align-items: baseline; gap: 10px; margin: 8px 0; }
 .invite-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 800; letter-spacing: 4px; }
+.tests { padding: 0 14px 12px; }
+.tests textarea { background: #0f1115; color: #e6e6e6; border-radius: 8px; }
+.test-results { margin-top: 8px; }
+.test-dots { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.test-dot { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+.test-dot.pass { background: #e6f6ea; color: #1a7f37; }
+.test-dot.fail { background: #fdecee; color: #c62828; }
+.tests-editor { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.test-row { display: flex; gap: 6px; align-items: flex-start; }
+.test-row textarea { flex: 1; margin-top: 0; min-width: 0; }
+.mode-toggle { display: flex; gap: 6px; margin-top: 10px; }
+.mode-toggle .chip.on { background: #262626; color: #fff; }

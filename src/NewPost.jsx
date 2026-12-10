@@ -3,6 +3,7 @@ import { supabase } from './supabase'
 import RichText from './RichText.jsx'
 import CodeEditor from './CodeEditor.jsx'
 import useDraft from './useDraft.js'
+import TestCasesEditor from './TestCasesEditor.jsx'
 
 const EMPTY = { title: '', body: '', answer: '' }
 
@@ -16,10 +17,16 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
   const [file, setFile] = useState(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  const [mode, setMode] = useState('output') // 'output' | 'tests'
+  const [tests, setTests] = useState([{ input: '', expected: '' }])
+  const useTests = mode === 'tests'
 
   async function submit(e) {
     e.preventDefault()
-    if (!title.trim() || !answer.trim()) { setErr('A title and the expected output are required.'); return }
+    const cases = tests.filter((t) => t.expected.trim())
+    if (!title.trim() || (useTests ? !cases.length : !answer.trim())) {
+      setErr(useTests ? 'A title and at least one test case are required.' : 'A title and the expected output are required.'); return
+    }
     setBusy(true); setErr('')
     try {
       let image_path = null
@@ -30,10 +37,13 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
         if (error) throw error
       }
       const { data: post, error } = await supabase.from('posts')
-        .insert({ title: title.trim(), body, image_path, kind: 'code', contest_id: contestId }).select().single()
+        .insert({ title: title.trim(), body, image_path, kind: useTests ? 'tests' : 'code', contest_id: contestId }).select().single()
       if (error) throw error
-      const { error: aErr } = await supabase.from('post_answers').insert({ post_id: post.id, answer: answer.trim() })
+      const { error: aErr } = useTests
+        ? await supabase.from('post_tests').insert(cases.map((t, idx) => ({ post_id: post.id, idx, input: t.input, expected: t.expected.trim() })))
+        : await supabase.from('post_answers').insert({ post_id: post.id, answer: answer.trim() })
       if (aErr) throw aErr
+      setTests([{ input: '', expected: '' }])
       clearDraft()
       onPosted()
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
@@ -50,7 +60,13 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
         <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] || null)} hidden />
       </label>
       {file && <img className="thumb" src={URL.createObjectURL(file)} alt="" />}
-      <input className="mono" placeholder="Expected output (hidden; whitespace and case ignored)" value={answer} onChange={(e) => set('answer')(e.target.value)} />
+      <div className="mode-toggle">
+        <button type="button" className={`chip ${!useTests ? 'on' : ''}`} onClick={() => setMode('output')}>Guess the output</button>
+        <button type="button" className={`chip ${useTests ? 'on' : ''}`} onClick={() => setMode('tests')}>Test cases (JS)</button>
+      </div>
+      {useTests
+        ? <TestCasesEditor tests={tests} onChange={setTests} />
+        : <input className="mono" placeholder="Expected output (hidden; whitespace and case ignored)" value={answer} onChange={(e) => set('answer')(e.target.value)} />}
       {err && <p className="error">{err}</p>}
       {dirty && (
         <div className="draft-row">
