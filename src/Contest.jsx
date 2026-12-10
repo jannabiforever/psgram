@@ -25,7 +25,7 @@ export default function Contest({ id, me }) {
 
   const loadContest = useCallback(async () => {
     const [{ data: c }, { data: probs }, { data: mem }, { data: invite }] = await Promise.all([
-      supabase.from('contests').select('*, profiles(username)').eq('id', id).single(),
+      supabase.from('contests').select('*, profiles!contests_user_id_fkey(username)').eq('id', id).single(),
       supabase.from('feed').select('*').eq('contest_id', id).order('created_at'),
       supabase.from('contest_members').select('user_id').eq('contest_id', id),
       supabase.from('contest_invites').select('code').eq('contest_id', id).maybeSingle(),

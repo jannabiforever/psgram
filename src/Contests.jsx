@@ -16,7 +16,7 @@ export default function Contests() {
 
   const load = useCallback(async () => {
     const { data } = await supabase.from('contests')
-      .select('*, profiles(username)').order('created_at', { ascending: false }).limit(100)
+      .select('*, profiles!contests_user_id_fkey(username)').order('created_at', { ascending: false }).limit(100)
     setContests(data || [])
   }, [])
 

@@ -22,7 +22,7 @@ export default function Feed({ me }) {
     const [{ data: feed }, { data: hosted }, { data: likes }, { data: att }] = await Promise.all([
       feedQuery.order('created_at', { ascending: false }).limit(50),
       scope === 'following'
-        ? supabase.from('contests').select('*, profiles(username)').in('user_id', ids).order('created_at', { ascending: false }).limit(5)
+        ? supabase.from('contests').select('*, profiles!contests_user_id_fkey(username)').in('user_id', ids).order('created_at', { ascending: false }).limit(5)
         : { data: [] },
       supabase.from('likes').select('post_id').eq('user_id', me.id),
       supabase.from('attempts').select('post_id').eq('user_id', me.id).eq('correct', true),
