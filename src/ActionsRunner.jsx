@@ -12,8 +12,16 @@ export default function ActionsRunner({ post, onChange, mine = false }) {
   const [err, setErr] = useState('')
 
   useEffect(() => {
-    supabase.from('post_repos').select('skeleton_url').eq('post_id', post.id).maybeSingle()
-      .then(({ data }) => setSkeleton(data?.skeleton_url || ''))
+    // The feed can render a brand-new post before its repo row lands, so retry briefly.
+    let stop = false
+    const load = (tries) => supabase.from('post_repos').select('skeleton_url').eq('post_id', post.id).maybeSingle()
+      .then(({ data }) => {
+        if (stop) return
+        if (data?.skeleton_url) setSkeleton(data.skeleton_url)
+        else if (tries > 0) setTimeout(() => load(tries - 1), 1000)
+      })
+    load(5)
+    return () => { stop = true }
   }, [post.id])
 
   async function check() {
