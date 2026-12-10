@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
 const STEPS = [
@@ -22,6 +22,17 @@ export default function Login({ session, onDone }) {
   const [busy, setBusy] = useState(false)
   const username = name.trim()
   const nameOk = username.length >= 2 && username.length <= MAX
+  const [taken, setTaken] = useState(null) // null = unknown/checking, true/false once checked
+  useEffect(() => {
+    setTaken(null)
+    if (username.length < 2) return
+    let live = true
+    const t = setTimeout(async () => {
+      const { data } = await supabase.from('profiles').select('id').ilike('username', username.replace(/[\\%_]/g, '\\$&')).limit(1)
+      if (live && data) setTaken(data.length > 0)
+    }, 350)
+    return () => { live = false; clearTimeout(t) }
+  }, [username])
   // Signed in (e.g. after email login) but no profile yet: only the nickname step is left.
   const needsNick = !!session && !session.user.is_anonymous
   const m = needsNick ? 'guest' : mode
@@ -36,6 +47,7 @@ export default function Login({ session, onDone }) {
     e.preventDefault()
     setErr(''); setInfo('')
     if (m !== 'login' && !nameOk) { setErr(`Nickname must be 2–${MAX} characters.`); return }
+    if (m === 'signup' && taken) { setErr('That nickname is taken. Try another.'); return }
     if (m !== 'guest' && password.length < 6) { setErr('Password must be at least 6 characters.'); return }
     setBusy(true)
     try {
@@ -106,9 +118,14 @@ export default function Login({ session, onDone }) {
                   onChange={(e) => { setName(e.target.value); setErr('') }} />
                 <span className="login-count">{username.length}/{MAX}</span>
               </div>
+              {m === 'signup' && username.length >= 2 && (
+                <div className={`nick-check ${taken ? 'bad' : taken === false ? 'good' : ''}`}>
+                  {taken === null ? 'Checking…' : taken ? '✗ Taken. Try another nickname.' : '✓ Available'}
+                </div>
+              )}
             </>
           )}
-          <button className="btn primary wide login-btn" disabled={busy || (m !== 'login' && !nameOk)}>{label}</button>
+          <button className="btn primary wide login-btn" disabled={busy || (m !== 'login' && !nameOk) || (m === 'signup' && taken !== false)}>{label}</button>
         </form>
         {info && <p className="login-info">{info}</p>}
         {err && <p className="error">{err}</p>}
