@@ -182,3 +182,20 @@ pre.code code { background: none; padding: 0; }
   .me { max-width: 90px; }
   .main { padding: 0 10px; }
 }
+
+/* ---- Shiki highlighting ---- */
+.code-block { position: relative; margin: 6px 0; }
+.code-block .code-lang { position: absolute; top: 6px; right: 10px; z-index: 1; font-size: 11px; color: #8b949e; font-family: ui-monospace, monospace; text-transform: lowercase; }
+.code-block pre.code { margin: 0; }
+.code-shiki pre.shiki { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; white-space: pre; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.code-shiki pre.shiki code { background: none; padding: 0; }
+.code-input { position: relative; flex: 1; min-width: 0; display: flex; }
+.code-input textarea { flex: 1; }
+.code-hl { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.code-hl pre.shiki { margin: 0; padding: 10px; background: transparent !important; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; white-space: pre; min-height: 100%; }
+.code-hl pre.shiki code { background: none; padding: 0; }
+.code-input.hl-on textarea { position: relative; background: transparent; color: transparent; caret-color: #e6e6e6; }
+.code-input.hl-on textarea::selection { background: rgba(120,160,255,.35); color: transparent; }
+.code-area { background: #0f1115; }
+.code-input { background: #0f1115; }
+.code-input textarea { border: 0 !important; box-shadow: none; outline: none; }
