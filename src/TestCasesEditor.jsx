@@ -40,7 +40,7 @@ export default function TestCasesEditor({ tests, onChange }) {
   return (
     <div className="tests-editor">
       <div className="tests-head">
-        <span className="muted small">Test suite · {filled.length} case{filled.length === 1 ? '' : 's'} · expected outputs stay hidden on the server</span>
+        <span className="muted small">Test suite · {filled.length}/10+ cases · #1–3 are shown as public examples, the rest stay hidden</span>
         <button type="button" className="btn ghost small" onClick={() => setBulk(bulk == null ? '' : null)}>{bulk == null ? 'Paste suite' : 'Cancel'}</button>
         <label className="btn ghost small">Upload file<input type="file" accept=".txt,.json,.in" hidden onChange={onFile} /></label>
       </div>
@@ -57,7 +57,7 @@ export default function TestCasesEditor({ tests, onChange }) {
       {err && <p className="error small">{err}</p>}
       {tests.map((t, i) => (
         <div key={i} className="test-row">
-          <span className="test-num">#{i + 1}</span>
+          <span className="test-num" title={i < 3 ? 'Public example' : 'Hidden'}>#{i + 1}{i < 3 ? ' 👁' : ''}</span>
           <textarea className="mono" rows={2} placeholder="Input" value={t.input} onChange={(e) => update(i, 'input', e.target.value)} />
           <textarea className="mono" rows={2} placeholder="Expected output" value={t.expected} onChange={(e) => update(i, 'expected', e.target.value)} />
           {tests.length > 1 && <button type="button" className="btn ghost small" onClick={() => onChange(tests.filter((_, j) => j !== i))}>✕</button>}

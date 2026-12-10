@@ -30,6 +30,7 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
       setErr('A title and a public GitHub repo URL (https://github.com/owner/repo) are required.'); return
     }
     if (!useActions)
+    if (useTests && cases.length < 10) { setErr(`At least 10 test cases are required (you have ${cases.length}). The first 3 are shown as examples.`); return }
     if (!title.trim() || (useTests ? !cases.length : !answer.trim())) {
       setErr(useTests ? 'A title and at least one test case are required.' : 'A title and the expected output are required.'); return
     }
