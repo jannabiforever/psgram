@@ -3,6 +3,8 @@ import { supabase } from './supabase'
 import { runTests } from './runner.js'
 import useDraft from './useDraft.js'
 
+const LANGS = [['javascript', 'JavaScript'], ['python', 'Python'], ['cpp', 'C++'], ['rust', 'Rust']]
+
 const STARTER = 'function solve(input) {\n  // input is the raw test input string\n  return input\n}\n'
 
 export default function TestRunner({ post, onChange }) {
@@ -34,6 +36,13 @@ export default function TestRunner({ post, onChange }) {
 
   return (
     <div className="tests">
+      <div className="lang-row">
+        <select value="javascript" onChange={(e) => {
+          if (e.target.value !== 'javascript') alert(`${e.target.selectedOptions[0].text} is not supported yet. Only JavaScript runs for now.`)
+        }}>
+          {LANGS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+        </select>
+      </div>
       <div className="muted small">Write <code>solve(input)</code> in JavaScript. It runs in your browser on {inputs?.length ?? '…'} hidden test cases.</div>
       <textarea className="mono" rows={7} spellCheck={false} value={code}
         onChange={(e) => setCode(e.target.value)}

@@ -128,3 +128,5 @@ pre.code code { background: none; padding: 0; }
 .test-row textarea { flex: 1; margin-top: 0; min-width: 0; }
 .mode-toggle { display: flex; gap: 6px; margin-top: 10px; }
 .mode-toggle .chip.on { background: #262626; color: #fff; }
+.lang-row { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.lang-row select { border: 1px solid #ddd; border-radius: 8px; padding: 4px 8px; font-size: 13px; background: #fff; }
