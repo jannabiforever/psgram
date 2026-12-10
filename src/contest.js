@@ -1,7 +1,7 @@
 export const PHASES = {
-  live: { label: '진행 중', order: 0 },
-  draft: { label: '준비 중', order: 1 },
-  ended: { label: '종료', order: 2 },
+  live: { label: 'Live', order: 0 },
+  draft: { label: 'Not started', order: 1 },
+  ended: { label: 'Ended', order: 2 },
 }
 
 export function contestPhase(contest, nowMs) {

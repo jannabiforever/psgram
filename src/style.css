@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; background: #fafafa; color: #222; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; background: #fafafa; color: #222; }
 code { background: #eee; padding: 1px 5px; border-radius: 4px; }
 .app { max-width: 520px; margin: 0 auto; padding-bottom: 60px; }
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e5e5e5; }
@@ -58,8 +58,7 @@ input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; borde
 .chips.filter { margin: 12px 10px 0; }
 .chip { border: 1px solid #ddd; background: #fff; border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; color: #444; }
 .chip.on { background: #222; border-color: #222; color: #fff; }
-.kind-badge { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: #f4f8ff; color: #0063b1; }
-.kind-badge.code { background: #f1ecfb; color: #6a3fb5; }
+.code-lang { display: block; font-size: 11px; color: #9a9ab8; margin-bottom: 4px; }
 .mono, pre.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
 pre.code { background: #1e1e2e; color: #e6e6f0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: pre; margin: 6px 0; }
 pre.code code { background: none; padding: 0; }

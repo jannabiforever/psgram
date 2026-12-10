@@ -8,8 +8,8 @@ import Contest from './Contest.jsx'
 import { parseRoute, go } from './route.js'
 
 const TABS = [
-  { path: '/', label: '피드', routes: ['feed', 'new'] },
-  { path: '/contests', label: '대회', routes: ['contests', 'contest'] },
+  { path: '/', label: 'Feed', routes: ['feed', 'new'] },
+  { path: '/contests', label: 'Contests', routes: ['contests', 'contest'] },
 ]
 
 export default function App() {
@@ -38,20 +38,20 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  if (loading) return <div className="center muted">불러오는 중…</div>
+  if (loading) return <div className="center muted">Loading…</div>
   if (!session || !profile) return <Login session={session} onDone={() => supabase.auth.getSession().then(({ data }) => loadProfile(data.session))} />
 
   return (
     <div className="app">
       <header className="top">
         <div className="topbar">
-          <a className="logo" href="#/">∑ 문제그램</a>
+          <a className="logo" href="#/">{'</>'} psgram</a>
           <div className="topbar-right">
             <span className="muted me">@{profile.username}</span>
             {route.name === 'new'
-              ? <a className="btn primary" href="#/">피드로</a>
-              : <a className="btn primary" href="#/new">+ 문제</a>}
-            <button className="btn ghost" onClick={() => supabase.auth.signOut()}>나가기</button>
+              ? <a className="btn primary" href="#/">Feed</a>
+              : <a className="btn primary" href="#/new">+ Puzzle</a>}
+            <button className="btn ghost" onClick={() => supabase.auth.signOut()}>Sign out</button>
           </div>
         </div>
         <nav className="tabs">

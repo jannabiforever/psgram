@@ -27,11 +27,11 @@ export default function Login({ session, onDone }) {
   return (
     <div className="login">
       <div className="login-card">
-        <div className="logo big">∑ 문제그램</div>
-        <p className="muted">문제를 올리고, 풀고, 정답을 맞혀보세요.<br />수식은 <code>$x^2$</code> 처럼 쓰면 돼요.</p>
+        <div className="logo big">{'</>'} psgram</div>
+        <p className="muted">Post a code puzzle. Guess the output.<br />Race your friends in live contests.</p>
         <form onSubmit={submit}>
-          <input autoFocus placeholder="닉네임" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} />
-          <button className="btn primary wide" disabled={busy}>{busy ? '입장 중…' : '바로 시작하기'}</button>
+          <input autoFocus placeholder="Pick a nickname" value={name} maxLength={30} onChange={(e) => setName(e.target.value)} />
+          <button className="btn primary wide" disabled={busy}>{busy ? 'Joining…' : 'Jump in'}</button>
         </form>
         {err && <p className="error">{err}</p>}
       </div>
