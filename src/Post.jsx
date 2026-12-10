@@ -11,7 +11,7 @@ function ago(ts) {
   return `${Math.floor(s / 86400)}d ago`
 }
 
-export default function Post({ post, me, liked, solved, onChange, contestPhase }) {
+export default function Post({ post, me, liked, solved, following, onChange, contestPhase }) {
   const [open, setOpen] = useState(false)
   const [comments, setComments] = useState(null)
   const [text, setText] = useState('')
@@ -28,6 +28,14 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
     setPop(true); setTimeout(() => setPop(false), 300)
     if (liked) await supabase.from('likes').delete().eq('post_id', post.id).eq('user_id', me.id)
     else await supabase.from('likes').insert({ post_id: post.id })
+    onChange()
+  }
+
+  async function toggleFollow() {
+    const { error } = following
+      ? await supabase.from('follows').delete().eq('follower_id', me.id).eq('followee_id', post.user_id)
+      : await supabase.from('follows').insert({ followee_id: post.user_id })
+    setCheckErr(error ? error.message : '')
     onChange()
   }
 
@@ -82,6 +90,9 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
           <div className="bold">@{post.username}</div>
           <div className="muted small">{ago(post.created_at)}</div>
         </div>
+        {!mine && following !== undefined && (
+          <button className={`btn small follow ${following ? 'on' : ''}`} onClick={toggleFollow}>{following ? 'Following' : 'Follow'}</button>
+        )}
         {isSolved && <span className="badge">✓ Solved</span>}
         {mine && <button className="btn ghost small del" onClick={del}>Delete</button>}
       </div>

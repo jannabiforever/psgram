@@ -107,3 +107,12 @@ pre.code code { background: none; padding: 0; }
 .scratch { padding: 0 14px 12px; }
 .scratch textarea { margin-top: 0; background: #fffdf3; }
 .draft-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.follow { border-radius: 99px; padding: 3px 10px; font-size: 12px; }
+.follow.on { background: #222; border-color: #222; color: #fff; }
+.join-row { display: flex; gap: 8px; align-items: center; }
+.join-row input { margin-top: 0; letter-spacing: 2px; text-transform: uppercase; }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; }
+.check input { width: auto; margin: 0; }
+.phase.private { background: #eef1ff; color: #3f51b5; }
+.invite { display: flex; align-items: baseline; gap: 10px; margin: 8px 0; }
+.invite-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 800; letter-spacing: 4px; }
