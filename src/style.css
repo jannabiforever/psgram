@@ -145,3 +145,10 @@ pre.code code { background: none; padding: 0; }
 .mode-toggle .chip.on { background: #262626; color: #fff; }
 .lang-row { display: flex; justify-content: flex-end; margin-bottom: 6px; }
 .lang-row select { border: 1px solid #ddd; border-radius: 8px; padding: 4px 8px; font-size: 13px; background: #fff; }
+.code-area { display: flex; margin-top: 8px; border-radius: 8px; overflow: hidden; background: #0f1115; }
+.code-area .gutter { margin: 0; padding: 10px 6px 10px 10px; color: #5c6370; text-align: right; user-select: none; overflow: hidden; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0b0d10; }
+.code-area textarea { flex: 1; margin: 0; border: 0; border-radius: 0; background: #0f1115; color: #e6e6e6; resize: vertical; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 10px; tab-size: 2; overflow: auto; }
+.tests-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tests-head .muted { flex: 1; }
+.bulk { display: flex; flex-direction: column; gap: 4px; }
+.test-num { font-size: 12px; color: #888; padding-top: 8px; min-width: 22px; }

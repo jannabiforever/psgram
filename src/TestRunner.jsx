@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { runTests } from './runner.js'
 import useDraft from './useDraft.js'
+import CodeArea from './CodeArea.jsx'
 
 const LANGS = [['javascript', 'JavaScript'], ['python', 'Python'], ['cpp', 'C++'], ['rust', 'Rust']]
 
 const STARTER = 'function solve(input) {\n  // input is the raw test input string\n  return input\n}\n'
 
 export default function TestRunner({ post, onChange }) {
-  const [code, setCode] = useDraft(`psgram:solve:${post.id}`, STARTER)
+  const [code, setCode, resetCode] = useDraft(`psgram:solve:${post.id}`, STARTER)
   const [inputs, setInputs] = useState(null)
   const [runs, setRuns] = useState(null) // local outputs
   const [verdict, setVerdict] = useState(null) // server result
@@ -44,15 +45,8 @@ export default function TestRunner({ post, onChange }) {
         </select>
       </div>
       <div className="muted small">Write <code>solve(input)</code> in JavaScript. It runs in your browser on {inputs?.length ?? '…'} hidden test cases.</div>
-      <textarea className="mono" rows={7} spellCheck={false} value={code}
-        onChange={(e) => setCode(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key !== 'Tab') return
-          e.preventDefault()
-          const el = e.target, a = el.selectionStart
-          setCode(code.slice(0, a) + '  ' + code.slice(el.selectionEnd))
-          requestAnimationFrame(() => el.setSelectionRange(a + 2, a + 2))
-        }} />
+      <CodeArea value={code} onChange={setCode} />
+      <div className="draft-row"><span className="muted small">Autosaved on this device</span><button type="button" className="btn ghost small" onClick={resetCode}>Reset</button></div>
       <button type="button" className="btn primary wide" onClick={submit} disabled={busy || !inputs?.length}>
         {busy ? 'Running tests…' : '▶ Run tests & submit'}
       </button>

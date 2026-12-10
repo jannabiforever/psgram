@@ -5,6 +5,7 @@ import CodeEditor from './CodeEditor.jsx'
 import useDraft from './useDraft.js'
 import TestCasesEditor from './TestCasesEditor.jsx'
 
+const EMPTY_TESTS = [{ input: '', expected: '' }]
 const EMPTY = { title: '', body: '', answer: '' }
 
 const BODY_PLACEHOLDER = 'What does this print?\n```python\nprint(sum(range(5)))\n```'
@@ -17,8 +18,8 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
   const [file, setFile] = useState(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [mode, setMode] = useState('output') // 'output' | 'tests'
-  const [tests, setTests] = useState([{ input: '', expected: '' }])
+  const [mode, setMode] = useDraft(`psgram:mode:${contestId ?? 'feed'}`, 'tests') // 'output' | 'tests'
+  const [tests, setTests, clearTests] = useDraft(`psgram:tests:${contestId ?? 'feed'}`, EMPTY_TESTS)
   const useTests = mode === 'tests'
 
   async function submit(e) {
@@ -43,7 +44,7 @@ export default function NewPost({ profile, onPosted, contestId = null }) {
         ? await supabase.from('post_tests').insert(cases.map((t, idx) => ({ post_id: post.id, idx, input: t.input, expected: t.expected.trim() })))
         : await supabase.from('post_answers').insert({ post_id: post.id, answer: answer.trim() })
       if (aErr) throw aErr
-      setTests([{ input: '', expected: '' }])
+      clearTests()
       clearDraft()
       onPosted()
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
