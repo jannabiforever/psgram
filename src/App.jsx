@@ -4,7 +4,7 @@ import Login from './Login.jsx'
 import Feed from './Feed.jsx'
 import NewPost from './NewPost.jsx'
 import Contests from './Contests.jsx'
-import { GuestGate, toSignup } from './GuestGate.jsx'
+import { GuestGate, toSignup, signOutUser } from './GuestGate.jsx'
 import Contest from './Contest.jsx'
 import Profile from './Profile.jsx'
 import { parseRoute, go } from './route.js'
@@ -62,7 +62,7 @@ export default function App() {
               : guest
                 ? <button className="btn primary" onClick={toSignup}>Create account to post</button>
                 : <a className="btn primary" href="#/new">+ Puzzle</a>}
-            <button className="btn ghost" onClick={() => supabase.auth.signOut()}>Sign out</button>
+            <button className="btn ghost" onClick={() => signOutUser(guest)}>Sign out</button>
           </div>
         </div>
       </header>

@@ -15,3 +15,12 @@ export function GuestGate({ what }) {
     </div>
   )
 }
+
+// Guests lose their account on sign out (frees the nickname). Accounts just sign out.
+export async function signOutUser(guest) {
+  if (guest) {
+    if (!confirm('Sign out of your guest account? Your nickname, comments and solves will be deleted.')) return
+    try { await supabase.rpc('leave_guest') } catch { /* still sign out */ }
+    await supabase.auth.signOut({ scope: 'local' })
+  } else await supabase.auth.signOut()
+}
