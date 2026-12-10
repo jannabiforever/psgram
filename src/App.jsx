@@ -4,6 +4,7 @@ import Login from './Login.jsx'
 import Feed from './Feed.jsx'
 import NewPost from './NewPost.jsx'
 import Contests from './Contests.jsx'
+import Contest from './Contest.jsx'
 import { parseRoute, go } from './route.js'
 
 const TABS = [
@@ -63,7 +64,7 @@ export default function App() {
         {route.name === 'new' && <NewPost profile={profile} onPosted={() => go('/')} />}
         {route.name === 'feed' && <Feed me={profile} />}
         {route.name === 'contests' && <Contests />}
-        {route.name === 'contest' && <div className="center muted">대회 페이지 준비 중…</div>}
+        {route.name === 'contest' && <Contest key={route.id} id={route.id} me={profile} />}
       </main>
     </div>
   )

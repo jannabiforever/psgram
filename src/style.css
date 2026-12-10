@@ -74,3 +74,31 @@ pre.code code { background: none; padding: 0; }
 .phase.ended { background: #eee; color: #666; }
 .countdown { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; font-variant-numeric: tabular-nums; }
 .small-cd { color: #c62828; font-size: 14px; }
+.guess-err { margin: -4px 14px 12px; }
+.pad { padding: 14px; }
+.pad h3 { margin: 0 0 8px; }
+.row { display: flex; gap: 8px; margin-top: 12px; }
+.row .btn { flex: 1; }
+.contest-head { padding: 14px; }
+.contest-head h2 { margin: 8px 0 4px; word-break: break-word; }
+.contest-head-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.big-cd { font-size: 48px; color: #c62828; text-align: center; margin: 8px 0; }
+.share { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
+.share input { margin-top: 0; font-size: 12px; min-width: 0; }
+.share .btn { white-space: nowrap; }
+.draft-problem { padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.lobby { text-align: center; }
+.lobby-dot { width: 14px; height: 14px; border-radius: 50%; background: #f58529; margin: 6px auto 10px; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .4; } }
+.board { width: 100%; border-collapse: collapse; font-size: 14px; }
+.board th { text-align: left; font-size: 12px; color: #888; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid #eee; }
+.board td { padding: 6px; border-bottom: 1px solid #f4f4f4; }
+.board td:nth-child(2) { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board .me-row { background: #f4f8ff; }
+.subs { display: flex; flex-direction: column; gap: 4px; }
+.sub { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-size: 14px; padding: 6px 8px; border-radius: 8px; }
+.sub-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #444; }
+.sub-ok { color: #1a7f37; font-weight: 700; }
+.sub-no { color: #c62828; font-weight: 700; }
+.sub.fresh { animation: arrive .9s ease-out; }
+@keyframes arrive { from { transform: translateY(-10px); opacity: 0; background: #fff4c2; } 40% { opacity: 1; background: #fff4c2; } to { transform: none; background: transparent; } }
