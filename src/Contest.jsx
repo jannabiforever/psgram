@@ -51,7 +51,7 @@ export default function Contest({ id, me }) {
     loadContest(); loadAttempts(); loadMine()
     const ch = supabase.channel(`contest-${id}`)
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'contests', filter: `id=eq.${id}` }, loadContest)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'attempts', filter: `contest_id=eq.${id}` }, loadAttempts)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'attempts', filter: `contest_id=eq.${id}` }, () => { loadAttempts(); loadContest() })
       .subscribe()
     return () => { supabase.removeChannel(ch) }
   }, [id, loadContest, loadAttempts, loadMine])

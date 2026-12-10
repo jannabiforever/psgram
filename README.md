@@ -10,6 +10,8 @@ Supabase Builder Day Seoul 2026 출품작.
 - 피드 + 좋아요(더블탭) + 댓글, Realtime으로 실시간 반영
 - 정답 맞히기: 정답은 RLS로 숨기고 `security definer` RPC(`check_answer`)로만 서버에서 채점. 한 번 시도해야 `reveal_answer`로 정답 공개
 - 문제별 정답자 수 / 시도자 수
+- 수학/코딩 문제 종류: 코딩 문제는 코드 블록으로 올리고 예상 출력값을 맞혀요
+- 실시간 대회: 주최자가 문제를 넣고 시작을 누르면 대기 중이던 참가자 화면에 문제가 동시에 열리고, 제출 내역과 순위표가 Realtime으로 갱신돼요. 대회 중에는 정답 공개가 서버에서 막혀요
 
 ## 스택
 Vite + React, Supabase (Auth, Postgres + RLS, Storage, Realtime), Vercel
