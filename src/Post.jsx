@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { supabase, imageUrl } from './supabase'
-import MathText from './MathText.jsx'
+import RichText from './RichText.jsx'
+import { KINDS } from './kinds.js'
 
 function ago(ts) {
   const s = (Date.now() - new Date(ts)) / 1000
@@ -19,6 +20,7 @@ export default function Post({ post, me, liked, solved, onChange }) {
   const [revealed, setRevealed] = useState(null)
   const [pop, setPop] = useState(false)
   const mine = post.user_id === me.id
+  const kind = KINDS[post.kind]
 
   async function toggleLike() {
     setPop(true); setTimeout(() => setPop(false), 300)
@@ -75,7 +77,7 @@ export default function Post({ post, me, liked, solved, onChange }) {
         <div className="avatar">{post.username?.[0]?.toUpperCase()}</div>
         <div>
           <div className="bold">@{post.username}</div>
-          <div className="muted small">{ago(post.created_at)}</div>
+          <div className="muted small">{ago(post.created_at)} · <span className={`kind-badge ${post.kind}`}>{kind.badge}</span></div>
         </div>
         {isSolved && <span className="badge">✓ 풀었음</span>}
         {mine && <button className="btn ghost small del" onClick={del}>삭제</button>}
@@ -83,7 +85,7 @@ export default function Post({ post, me, liked, solved, onChange }) {
       {img && <img className="post-img" src={img} alt={post.title} onDoubleClick={() => !liked && toggleLike()} />}
       <div className="post-body">
         <h3>{post.title}</h3>
-        {post.body && <MathText text={post.body} />}
+        {post.body && <RichText text={post.body} />}
       </div>
       <div className="actions">
         <button className={`icon ${liked ? 'liked' : ''} ${pop ? 'pop' : ''}`} onClick={toggleLike}>{liked ? '♥' : '♡'} {post.like_count}</button>
@@ -93,20 +95,20 @@ export default function Post({ post, me, liked, solved, onChange }) {
 
       {!mine && !isSolved && (
         <form className="guess" onSubmit={check}>
-          <input placeholder="정답 입력" value={guess} onChange={(e) => setGuess(e.target.value)} />
+          <input placeholder={`${kind.answer} 입력`} value={guess} onChange={(e) => setGuess(e.target.value)} />
           <button className="btn primary">채점</button>
         </form>
       )}
       {result && (
         <div className={result.correct ? 'ok' : 'no'}>
-          {result.correct ? <>🎉 정답! <MathText text={result.answer} className="inline" /></> : '❌ 아쉬워요. 다시 도전!'}
+          {result.correct ? <>🎉 정답! <RichText text={result.answer} className="inline" /></> : '❌ 아쉬워요. 다시 도전!'}
         </div>
       )}
       {(mine || (result && !result.correct) || isSolved) && !result?.correct && (
         <div className="reveal">
           {revealed == null
             ? <button className="btn ghost small" onClick={reveal}>정답 보기</button>
-            : <span>정답: <MathText text={revealed} className="inline" /></span>}
+            : <span>정답: <RichText text={revealed} className="inline" /></span>}
         </div>
       )}
 
@@ -114,7 +116,7 @@ export default function Post({ post, me, liked, solved, onChange }) {
         <div className="comments">
           {comments?.map((c) => (
             <div key={c.id} className="comment">
-              <span className="bold">@{c.profiles?.username}</span> <MathText text={c.body} className="inline" />
+              <span className="bold">@{c.profiles?.username}</span> <RichText text={c.body} className="inline" />
             </div>
           ))}
           <form onSubmit={addComment} className="guess">
