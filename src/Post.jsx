@@ -1,14 +1,13 @@
 import { useState } from 'react'
 import { supabase, imageUrl } from './supabase'
 import RichText from './RichText.jsx'
-import { KINDS } from './kinds.js'
 
 function ago(ts) {
   const s = (Date.now() - new Date(ts)) / 1000
-  if (s < 60) return '방금'
-  if (s < 3600) return `${Math.floor(s / 60)}분 전`
-  if (s < 86400) return `${Math.floor(s / 3600)}시간 전`
-  return `${Math.floor(s / 86400)}일 전`
+  if (s < 60) return 'just now'
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`
+  return `${Math.floor(s / 86400)}d ago`
 }
 
 export default function Post({ post, me, liked, solved, onChange, contestPhase }) {
@@ -21,7 +20,6 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
   const [checkErr, setCheckErr] = useState('')
   const [pop, setPop] = useState(false)
   const mine = post.user_id === me.id
-  const kind = KINDS[post.kind]
   const live = contestPhase === 'live'
 
   async function toggleLike() {
@@ -61,12 +59,12 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
 
   async function reveal() {
     const { data, error } = await supabase.rpc('reveal_answer', { p_post_id: post.id })
-    if (error) { setRevealed('한 번은 시도해봐야 볼 수 있어요!'); return }
+    if (error) { setRevealed('Try it at least once first!'); return }
     setRevealed(data)
   }
 
   async function del() {
-    if (!confirm('이 문제를 삭제할까요?')) return
+    if (!confirm('Delete this puzzle?')) return
     await supabase.from('posts').delete().eq('id', post.id)
     onChange()
   }
@@ -80,10 +78,10 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
         <div className="avatar">{post.username?.[0]?.toUpperCase()}</div>
         <div>
           <div className="bold">@{post.username}</div>
-          <div className="muted small">{ago(post.created_at)} · <span className={`kind-badge ${post.kind}`}>{kind.badge}</span></div>
+          <div className="muted small">{ago(post.created_at)}</div>
         </div>
-        {isSolved && <span className="badge">✓ 풀었음</span>}
-        {mine && <button className="btn ghost small del" onClick={del}>삭제</button>}
+        {isSolved && <span className="badge">✓ Solved</span>}
+        {mine && <button className="btn ghost small del" onClick={del}>Delete</button>}
       </div>
       {img && <img className="post-img" src={img} alt={post.title} onDoubleClick={() => !liked && toggleLike()} />}
       <div className="post-body">
@@ -93,26 +91,26 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
       <div className="actions">
         <button className={`icon ${liked ? 'liked' : ''} ${pop ? 'pop' : ''}`} onClick={toggleLike}>{liked ? '♥' : '♡'} {post.like_count}</button>
         {!live && <button className="icon" onClick={toggleComments}>💬 {post.comment_count}</button>}
-        <span className="muted small">🧠 제출 {post.attempt_count} · 정답 {post.solved_count}</span>
+        <span className="muted small">🧠 {post.attempt_count} tries · {post.solved_count} correct</span>
       </div>
 
       {!mine && !isSolved && (
         <form className="guess" onSubmit={check}>
-          <input placeholder={`${kind.answer} 입력`} value={guess} onChange={(e) => setGuess(e.target.value)} />
-          <button className="btn primary">채점</button>
+          <input className="mono" placeholder="What does it print?" value={guess} onChange={(e) => setGuess(e.target.value)} />
+          <button className="btn primary">Check</button>
         </form>
       )}
       {checkErr && <p className="error guess-err">{checkErr}</p>}
       {result && (
         <div className={result.correct ? 'ok' : 'no'}>
-          {result.correct ? <>🎉 정답! <RichText text={result.answer} className="inline" /></> : '❌ 아쉬워요. 다시 도전!'}
+          {result.correct ? <>🎉 Correct! <code>{result.answer}</code></> : '❌ Not quite. Try again!'}
         </div>
       )}
       {!live && (mine || (result && !result.correct) || isSolved) && !result?.correct && (
         <div className="reveal">
           {revealed == null
-            ? <button className="btn ghost small" onClick={reveal}>정답 보기</button>
-            : <span>정답: <RichText text={revealed} className="inline" /></span>}
+            ? <button className="btn ghost small" onClick={reveal}>Show answer</button>
+            : <span>Answer: <code>{revealed}</code></span>}
         </div>
       )}
 
@@ -124,8 +122,8 @@ export default function Post({ post, me, liked, solved, onChange, contestPhase }
             </div>
           ))}
           <form onSubmit={addComment} className="guess">
-            <input placeholder="풀이나 힌트를 남겨보세요" value={text} onChange={(e) => setText(e.target.value)} />
-            <button className="btn">등록</button>
+            <input placeholder="Leave a hint or an explanation" value={text} onChange={(e) => setText(e.target.value)} />
+            <button className="btn">Send</button>
           </form>
         </div>
       )}
