@@ -11,7 +11,9 @@ const MAX = 20
 const MODES = [['guest', 'Guest'], ['signup', 'Create account'], ['login', 'Log in']]
 
 export default function Login({ session, onDone }) {
-  const [mode, setMode] = useState('guest')
+  const [mode, setMode] = useState(() => {
+    const m = localStorage.getItem('psgram:auth-mode'); localStorage.removeItem('psgram:auth-mode'); return m || 'guest'
+  })
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -112,7 +114,7 @@ export default function Login({ session, onDone }) {
         {err && <p className="error">{err}</p>}
         <p className="login-note">
           {m === 'guest' && !needsNick
-            ? 'No email needed. Your guest account is saved in this browser only.'
+            ? 'No email needed. Guests can solve and compete; posting puzzles needs an account.'
             : m === 'signup' ? 'Your account works on any device. Log in anytime with email and password.' : needsNick ? '' : 'Welcome back!'}
         </p>
       </div>

@@ -4,6 +4,7 @@ import Login from './Login.jsx'
 import Feed from './Feed.jsx'
 import NewPost from './NewPost.jsx'
 import Contests from './Contests.jsx'
+import { GuestGate, toSignup } from './GuestGate.jsx'
 import Contest from './Contest.jsx'
 import { parseRoute, go } from './route.js'
 
@@ -41,6 +42,8 @@ export default function App() {
   if (loading) return <div className="center muted">Loading…</div>
   if (!session || !profile) return <Login session={session} onDone={() => supabase.auth.getSession().then(({ data }) => loadProfile(data.session))} />
 
+  const guest = !!session.user.is_anonymous
+
   return (
     <div className="app">
       <header className="top">
@@ -55,17 +58,20 @@ export default function App() {
             <span className="muted me">@{profile.username}</span>
             {route.name === 'new'
               ? <a className="btn primary" href="#/">Feed</a>
-              : <a className="btn primary" href="#/new">+ Puzzle</a>}
+              : guest
+                ? <button className="btn primary" onClick={toSignup}>Create account to post</button>
+                : <a className="btn primary" href="#/new">+ Puzzle</a>}
             <button className="btn ghost" onClick={() => supabase.auth.signOut()}>Sign out</button>
           </div>
         </div>
       </header>
       <main className={`main main-${route.name}`}>
-        {route.name === 'new' && <NewPost profile={profile} onPosted={() => go('/')} />}
+        {route.name === 'new' && (guest ? <GuestGate what="post puzzles" /> : <NewPost profile={profile} onPosted={() => go('/')} />)}
         {route.name === 'feed' && <Feed me={profile} />}
-        {route.name === 'contests' && <Contests />}
+        {route.name === 'contests' && <Contests guest={guest} />}
         {route.name === 'contest' && <Contest key={route.id} id={route.id} me={profile} />}
       </main>
     </div>
   )
 }
+

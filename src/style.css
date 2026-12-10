@@ -205,3 +205,4 @@ pre.code code { background: none; padding: 0; }
 .login-modes button.on { background: #fff; color: #222; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
 .login-form label { display: block; margin-top: 10px; }
 .login-info { color: #1a7f37; background: #e6f7ec; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.guest-gate { text-align: center; padding: 28px; } .guest-gate h3 { margin-top: 0; }

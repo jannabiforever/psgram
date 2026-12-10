@@ -5,7 +5,9 @@ import { go } from './route.js'
 import useNow from './useNow.js'
 import JoinByCode from './JoinByCode.jsx'
 
-export default function Contests() {
+import { GuestGate } from './GuestGate.jsx'
+
+export default function Contests({ guest = false }) {
   const [contests, setContests] = useState(null)
   const [title, setTitle] = useState('')
   const [duration, setDuration] = useState(10)
@@ -45,7 +47,7 @@ export default function Contests() {
 
   return (
     <div>
-      <form className="card new-post" onSubmit={create}>
+      {guest ? <GuestGate what="host contests" /> : <form className="card new-post" onSubmit={create}>
         <h2>Host a contest</h2>
         <input placeholder="Contest name (e.g. Friday output golf)" value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} />
         <label className="field">
@@ -58,7 +60,7 @@ export default function Contests() {
         </label>
         {err && <p className="error">{err}</p>}
         <button className="btn primary wide" disabled={busy}>{busy ? 'Creating…' : 'Create contest'}</button>
-      </form>
+      </form>}
       <JoinByCode onJoined={(cid) => go(`/contest/${cid}`)} />
       {contests == null && <div className="center muted">Loading contests…</div>}
       {contests?.length === 0 && <div className="center muted">No contests yet. Host the first one!</div>}
