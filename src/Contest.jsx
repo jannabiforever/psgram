@@ -4,12 +4,16 @@ import { PHASES, contestPhase, formatRemaining, scoreboard } from './contest.js'
 import useNow from './useNow.js'
 import Post from './Post.jsx'
 import NewPost from './NewPost.jsx'
+import JoinByCode from './JoinByCode.jsx'
+import { go } from './route.js'
 
 const clock = (ts) => new Date(ts).toLocaleTimeString('en-GB')
 
 export default function Contest({ id, me }) {
   const [contest, setContest] = useState(undefined)
   const [problems, setProblems] = useState([])
+  const [members, setMembers] = useState([])
+  const [inviteCode, setInviteCode] = useState(null)
   const [attempts, setAttempts] = useState([])
   const [baseline, setBaseline] = useState(null)
   const [myLikes, setMyLikes] = useState(new Set())
@@ -20,12 +24,16 @@ export default function Contest({ id, me }) {
   const now = useNow(1000)
 
   const loadContest = useCallback(async () => {
-    const [{ data: c }, { data: probs }] = await Promise.all([
+    const [{ data: c }, { data: probs }, { data: mem }, { data: invite }] = await Promise.all([
       supabase.from('contests').select('*, profiles(username)').eq('id', id).single(),
       supabase.from('feed').select('*').eq('contest_id', id).order('created_at'),
+      supabase.from('contest_members').select('user_id').eq('contest_id', id),
+      supabase.from('contest_invites').select('code').eq('contest_id', id).maybeSingle(),
     ])
     setContest(c)
     setProblems(probs || [])
+    setMembers(mem || [])
+    setInviteCode(invite?.code ?? null)
   }, [id])
 
   const loadAttempts = useCallback(async () => {
@@ -52,7 +60,10 @@ export default function Contest({ id, me }) {
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'contests', filter: `id=eq.${id}` }, loadContest)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'attempts', filter: `contest_id=eq.${id}` }, () => { loadAttempts(); loadContest() })
       .subscribe()
-    return () => { supabase.removeChannel(ch) }
+    const membersCh = supabase.channel(`contest-members-${id}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'contest_members', filter: `contest_id=eq.${id}` }, loadContest)
+      .subscribe()
+    return () => { supabase.removeChannel(ch); supabase.removeChannel(membersCh) }
   }, [id, loadContest, loadAttempts, loadMine])
 
   const board = useMemo(() => scoreboard(attempts), [attempts])
@@ -63,6 +74,7 @@ export default function Contest({ id, me }) {
 
   const phase = contestPhase(contest, now)
   const isHost = contest.user_id === me.id
+  const isMember = !contest.is_private || isHost || members.some((m) => m.user_id === me.id)
   const shareUrl = `${location.origin}${location.pathname}#/contest/${id}`
   const refresh = () => { loadContest(); loadMine() }
 
@@ -82,11 +94,18 @@ export default function Contest({ id, me }) {
       <section className="card contest-head">
         <div className="contest-head-top">
           <span className={`phase ${phase}`}>{PHASES[phase].label}</span>
+          {contest.is_private && <span className="phase private">🔒 Private · {members.length} joined</span>}
           <span className="muted small">hosted by @{contest.profiles?.username} · {contest.duration_min} min</span>
         </div>
         <h2>{contest.title}</h2>
         {phase === 'live' && <div className="countdown big-cd">{formatRemaining(Date.parse(contest.ends_at) - now)}</div>}
         {phase === 'ended' && <div className="muted">The contest is over. Answers are unlocked.</div>}
+        {inviteCode && (
+          <div className="invite">
+            <span className="muted small">Invite code</span>
+            <span className="invite-code">{inviteCode}</span>
+          </div>
+        )}
         <div className="share">
           <input readOnly value={shareUrl} onFocus={(e) => e.target.select()} />
           <button className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</button>
@@ -112,7 +131,12 @@ export default function Contest({ id, me }) {
         <NewPost profile={me} contestId={id} onPosted={() => { setAdding(false); loadContest() }} />
       )}
 
-      {phase === 'draft' && !isHost && (
+      {!isMember && (
+        <JoinByCode title="This contest is private. Enter the invite code to join."
+          onJoined={(joinedId) => (joinedId === id ? loadContest() : go(`/contest/${joinedId}`))} />
+      )}
+
+      {phase === 'draft' && !isHost && isMember && (
         <section className="card pad lobby">
           <div className="lobby-dot" />
           <h3>Starting soon</h3>
@@ -120,7 +144,7 @@ export default function Contest({ id, me }) {
         </section>
       )}
 
-      {phase !== 'draft' && (
+      {phase !== 'draft' && isMember && (
         <>
           <section className="card pad">
             <h3>Scoreboard</h3>
