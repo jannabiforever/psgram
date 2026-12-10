@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; background: #fafafa; color: #222; }
 code { background: #eee; padding: 1px 5px; border-radius: 4px; }
-.app { max-width: 520px; margin: 0 auto; padding-bottom: 60px; }
+.app { padding-bottom: 60px; }
 .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e5e5e5; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 6px; }
 .me { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
@@ -152,3 +152,33 @@ pre.code code { background: none; padding: 0; }
 .tests-head .muted { flex: 1; }
 .bulk { display: flex; flex-direction: column; gap: 4px; }
 .test-num { font-size: 12px; color: #888; padding-top: 8px; min-width: 22px; }
+
+/* ---- Desktop-first layout ---- */
+.top { box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+.topbar { max-width: 1180px; margin: 0 auto; padding: 0 24px; height: 60px; gap: 24px; }
+.topbar .tabs { flex: 1; align-self: stretch; gap: 4px; }
+.topbar .tabs a { flex: 0 0 auto; padding: 0 16px; display: flex; align-items: center; border-bottom-width: 3px; }
+.me { max-width: 180px; }
+.main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 0; }
+.main-feed, .main-contests, .main-new { max-width: 900px; }
+.main .card { margin: 18px 0; }
+.post-body { padding: 6px 20px; }
+.post-head { padding: 14px 20px; }
+.actions, .guess, .reveal { padding-left: 20px; padding-right: 20px; }
+.chips.filter { margin: 18px 0 0; }
+.new-post { padding: 24px; }
+.contest-live { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.contest-main { grid-column: 1; grid-row: 1; min-width: 0; }
+.contest-side { grid-column: 2; grid-row: 1; position: sticky; top: 72px; max-height: calc(100vh - 84px); overflow: auto; }
+.contest-side .card:first-child { margin-top: 18px; }
+@media (max-width: 860px) {
+  .contest-live { display: block; }
+  .contest-side { position: static; max-height: none; }
+}
+@media (max-width: 640px) {
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 12px 0; gap: 8px; }
+  .topbar .tabs { order: 3; flex-basis: 100%; }
+  .topbar .tabs a { flex: 1; justify-content: center; padding: 8px 0; }
+  .me { max-width: 90px; }
+  .main { padding: 0 10px; }
+}

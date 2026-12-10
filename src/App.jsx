@@ -46,6 +46,11 @@ export default function App() {
       <header className="top">
         <div className="topbar">
           <a className="logo" href="#/">{'</>'} psgram</a>
+          <nav className="tabs">
+            {TABS.map((t) => (
+              <a key={t.path} href={`#${t.path}`} className={t.routes.includes(route.name) ? 'on' : ''}>{t.label}</a>
+            ))}
+          </nav>
           <div className="topbar-right">
             <span className="muted me">@{profile.username}</span>
             {route.name === 'new'
@@ -54,13 +59,8 @@ export default function App() {
             <button className="btn ghost" onClick={() => supabase.auth.signOut()}>Sign out</button>
           </div>
         </div>
-        <nav className="tabs">
-          {TABS.map((t) => (
-            <a key={t.path} href={`#${t.path}`} className={t.routes.includes(route.name) ? 'on' : ''}>{t.label}</a>
-          ))}
-        </nav>
       </header>
-      <main>
+      <main className={`main main-${route.name}`}>
         {route.name === 'new' && <NewPost profile={profile} onPosted={() => go('/')} />}
         {route.name === 'feed' && <Feed me={profile} />}
         {route.name === 'contests' && <Contests />}

@@ -145,7 +145,8 @@ export default function Contest({ id, me }) {
       )}
 
       {phase !== 'draft' && isMember && (
-        <>
+        <div className="contest-live">
+          <aside className="contest-side">
           <section className="card pad">
             <h3>Scoreboard</h3>
             {board.length === 0
@@ -177,10 +178,13 @@ export default function Contest({ id, me }) {
               ))}
             </div>
           </section>
+          </aside>
+          <div className="contest-main">
           {problems.map((p) => (
             <Post key={p.id} post={p} me={me} liked={myLikes.has(p.id)} solved={mySolved.has(p.id)} onChange={refresh} contestPhase={phase} />
           ))}
-        </>
+          </div>
+        </div>
       )}
     </div>
   )
