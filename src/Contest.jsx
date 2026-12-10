@@ -95,7 +95,7 @@ export default function Contest({ id, me }) {
         <div className="contest-head-top">
           <span className={`phase ${phase}`}>{PHASES[phase].label}</span>
           {contest.is_private && <span className="phase private">🔒 Private · {members.length} joined</span>}
-          <span className="muted small">hosted by @{contest.profiles?.username} · {contest.duration_min} min</span>
+          <span className="muted small">hosted by <a className="user-link" href={`#/u/${contest.user_id}`}>@{contest.profiles?.username}</a> · {contest.duration_min} min</span>
         </div>
         <h2>{contest.title}</h2>
         {phase === 'live' && <div className="countdown big-cd">{formatRemaining(Date.parse(contest.ends_at) - now)}</div>}
@@ -157,7 +157,7 @@ export default function Contest({ id, me }) {
                   <tbody>
                     {board.map((r, i) => (
                       <tr key={r.user_id} className={r.user_id === me.id ? 'me-row' : ''}>
-                        <td>{i + 1}</td><td>@{r.username}</td><td className="bold">{r.solved}</td><td className="muted">{r.wrong}</td>
+                        <td>{i + 1}</td><td><a className="user-link" href={`#/u/${r.user_id}`}>@{r.username}</a></td><td className="bold">{r.solved}</td><td className="muted">{r.wrong}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -170,7 +170,7 @@ export default function Contest({ id, me }) {
             <div className="subs">
               {attempts.slice(0, 30).map((a) => (
                 <div key={a.id} className={`sub ${baseline?.has(a.id) ? '' : 'fresh'}`}>
-                  <span className="bold">@{a.profiles?.username}</span>
+                  <a className="bold user-link" href={`#/u/${a.user_id}`}>@{a.profiles?.username}</a>
                   <span className="sub-title">{titles.get(a.post_id)}</span>
                   <span className={a.correct ? 'sub-ok' : 'sub-no'}>{a.correct ? '✓ Correct' : '✗ Wrong'}</span>
                   <span className="muted small">{clock(a.created_at)}</span>

@@ -87,9 +87,9 @@ export default function Post({ post, me, liked, solved, following, onChange, con
   return (
     <article className="card post">
       <div className="post-head">
-        <div className="avatar">{post.username?.[0]?.toUpperCase()}</div>
+        <a className="avatar user-link" href={`#/u/${post.user_id}`}>{post.username?.[0]?.toUpperCase()}</a>
         <div>
-          <div className="bold">@{post.username}</div>
+          <a className="bold user-link" href={`#/u/${post.user_id}`}>@{post.username}</a>
           <div className="muted small">{ago(post.created_at)}</div>
         </div>
         {!mine && following !== undefined && (
@@ -137,7 +137,7 @@ export default function Post({ post, me, liked, solved, following, onChange, con
         <div className="comments">
           {comments?.map((c) => (
             <div key={c.id} className="comment">
-              <span className="bold">@{c.profiles?.username}</span> <RichText text={c.body} className="inline" />
+              <a className="bold user-link" href={`#/u/${c.user_id}`}>@{c.profiles?.username}</a> <RichText text={c.body} className="inline" />
             </div>
           ))}
           <form onSubmit={addComment} className="guess">

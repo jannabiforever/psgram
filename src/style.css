@@ -206,3 +206,27 @@ pre.code code { background: none; padding: 0; }
 .login-form label { display: block; margin-top: 10px; }
 .login-info { color: #1a7f37; background: #e6f7ec; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
 .guest-gate { text-align: center; padding: 28px; } .guest-gate h3 { margin-top: 0; }
+
+/* ---- Profile ---- */
+a.user-link { color: inherit; text-decoration: none; } a.user-link:hover { text-decoration: underline; }
+.profile-head { display: flex; gap: 24px; align-items: center; padding: 22px; }
+.avatar.big { width: 84px; height: 84px; font-size: 34px; flex-shrink: 0; }
+.profile-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.profile-name { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.profile-name h2 { margin: 0; font-size: 22px; word-break: break-all; }
+.profile-stats { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+.profile-tabs { margin-top: 14px; }
+.profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 14px; }
+.tile { aspect-ratio: 1; border: 0; border-radius: 4px; background: linear-gradient(135deg,#1f2430,#2d3445); color: #e6e6e6; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; cursor: pointer; font: inherit; overflow: hidden; }
+.tile:hover, .tile.on { outline: 3px solid #dd2a7b; }
+.tile-kind { font-family: ui-monospace, monospace; font-size: 13px; opacity: .8; }
+.tile-title { font-weight: 700; font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.tile-meta { font-size: 12px; opacity: .75; }
+.profile-list { padding: 6px 16px; }
+.profile-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+.profile-row:last-child { border-bottom: 0; }
+@media (max-width: 600px) {
+  .profile-head { gap: 14px; padding: 14px; }
+  .avatar.big { width: 64px; height: 64px; font-size: 26px; }
+  .tile { padding: 6px; } .tile-title { font-size: 12px; }
+}

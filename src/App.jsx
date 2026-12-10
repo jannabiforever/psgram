@@ -6,6 +6,7 @@ import NewPost from './NewPost.jsx'
 import Contests from './Contests.jsx'
 import { GuestGate, toSignup } from './GuestGate.jsx'
 import Contest from './Contest.jsx'
+import Profile from './Profile.jsx'
 import { parseRoute, go } from './route.js'
 
 const TABS = [
@@ -55,7 +56,7 @@ export default function App() {
             ))}
           </nav>
           <div className="topbar-right">
-            <span className="muted me">@{profile.username}</span>
+            <a className="muted me user-link" href={`#/u/${profile.id}`}>@{profile.username}</a>
             {route.name === 'new'
               ? <a className="btn primary" href="#/">Feed</a>
               : guest
@@ -70,6 +71,7 @@ export default function App() {
         {route.name === 'feed' && <Feed me={profile} />}
         {route.name === 'contests' && <Contests guest={guest} />}
         {route.name === 'contest' && <Contest key={route.id} id={route.id} me={profile} />}
+        {route.name === 'profile' && <Profile key={route.id} id={route.id} me={profile} />}
       </main>
     </div>
   )
