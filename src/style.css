@@ -2,9 +2,15 @@
 body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif; background: #fafafa; color: #222; }
 code { background: #eee; padding: 1px 5px; border-radius: 4px; }
 .app { max-width: 520px; margin: 0 auto; padding-bottom: 60px; }
-.topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e5e5e5; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px 6px; }
+.me { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+a.btn { text-decoration: none; display: inline-block; white-space: nowrap; }
+.tabs { display: flex; }
+.tabs a { flex: 1; text-align: center; padding: 8px 0; color: #888; font-weight: 700; text-decoration: none; border-bottom: 2px solid transparent; }
+.tabs a.on { color: #222; border-bottom-color: #222; }
 .topbar-right { display: flex; gap: 8px; align-items: center; }
-.logo { font-weight: 800; font-size: 20px; cursor: pointer; background: linear-gradient(90deg,#f58529,#dd2a7b,#8134af); -webkit-background-clip: text; color: transparent; }
+.logo { font-weight: 800; font-size: 20px; cursor: pointer; text-decoration: none; white-space: nowrap; background: linear-gradient(90deg,#f58529,#dd2a7b,#8134af); -webkit-background-clip: text; color: transparent; }
 .logo.big { font-size: 36px; margin-bottom: 8px; }
 .btn { border: 1px solid #ddd; background: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; font-size: 14px; }
 .btn.primary { background: #0095f6; border-color: #0095f6; color: #fff; }
@@ -57,3 +63,14 @@ input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #ddd; borde
 .mono, pre.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
 pre.code { background: #1e1e2e; color: #e6e6f0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; white-space: pre; margin: 6px 0; }
 pre.code code { background: none; padding: 0; }
+.field { display: block; margin-top: 10px; }
+.field input { margin-top: 4px; }
+.contest-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.contest-row-main { flex: 1; min-width: 0; }
+.contest-row-main .bold { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phase { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+.phase.live { background: #fdecee; color: #c62828; }
+.phase.draft { background: #fff4e0; color: #a15c00; }
+.phase.ended { background: #eee; color: #666; }
+.countdown { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; font-variant-numeric: tabular-nums; }
+.small-cd { color: #c62828; font-size: 14px; }

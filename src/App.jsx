@@ -3,12 +3,19 @@ import { supabase } from './supabase'
 import Login from './Login.jsx'
 import Feed from './Feed.jsx'
 import NewPost from './NewPost.jsx'
+import Contests from './Contests.jsx'
+import { parseRoute, go } from './route.js'
+
+const TABS = [
+  { path: '/', label: '피드', routes: ['feed', 'new'] },
+  { path: '/contests', label: '대회', routes: ['contests', 'contest'] },
+]
 
 export default function App() {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [view, setView] = useState('feed')
+  const [route, setRoute] = useState(() => parseRoute(location.hash))
 
   const loadProfile = useCallback(async (s) => {
     if (!s) { setProfile(null); return }
@@ -24,25 +31,39 @@ export default function App() {
     return () => sub.subscription.unsubscribe()
   }, [loadProfile])
 
+  useEffect(() => {
+    const onHash = () => { setRoute(parseRoute(location.hash)); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   if (loading) return <div className="center muted">불러오는 중…</div>
   if (!session || !profile) return <Login session={session} onDone={() => supabase.auth.getSession().then(({ data }) => loadProfile(data.session))} />
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="logo" onClick={() => setView('feed')}>∑ 문제그램</div>
-        <div className="topbar-right">
-          <span className="muted">@{profile.username}</span>
-          <button className="btn primary" onClick={() => setView(view === 'new' ? 'feed' : 'new')}>
-            {view === 'new' ? '피드로' : '+ 문제 올리기'}
-          </button>
-          <button className="btn ghost" onClick={() => supabase.auth.signOut()}>나가기</button>
+      <header className="top">
+        <div className="topbar">
+          <a className="logo" href="#/">∑ 문제그램</a>
+          <div className="topbar-right">
+            <span className="muted me">@{profile.username}</span>
+            {route.name === 'new'
+              ? <a className="btn primary" href="#/">피드로</a>
+              : <a className="btn primary" href="#/new">+ 문제</a>}
+            <button className="btn ghost" onClick={() => supabase.auth.signOut()}>나가기</button>
+          </div>
         </div>
+        <nav className="tabs">
+          {TABS.map((t) => (
+            <a key={t.path} href={`#${t.path}`} className={t.routes.includes(route.name) ? 'on' : ''}>{t.label}</a>
+          ))}
+        </nav>
       </header>
       <main>
-        {view === 'new'
-          ? <NewPost profile={profile} onPosted={() => setView('feed')} />
-          : <Feed me={profile} />}
+        {route.name === 'new' && <NewPost profile={profile} onPosted={() => go('/')} />}
+        {route.name === 'feed' && <Feed me={profile} />}
+        {route.name === 'contests' && <Contests />}
+        {route.name === 'contest' && <div className="center muted">대회 페이지 준비 중…</div>}
       </main>
     </div>
   )
