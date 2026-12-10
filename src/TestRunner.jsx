@@ -8,7 +8,9 @@ const LANGS = [['javascript', 'JavaScript'], ['python', 'Python'], ['cpp', 'C++'
 
 const STARTER = 'function solve(input) {\n  // input is the raw test input string\n  return input\n}\n'
 
-export default function TestRunner({ post, onChange }) {
+const norm = (t) => String(t ?? '').replace(/\s+/g, '').toLowerCase()
+
+export default function TestRunner({ post, onChange, mine = false }) {
   const [code, setCode, resetCode] = useDraft(`psgram:solve:${post.id}`, STARTER)
   const [inputs, setInputs] = useState(null)
   const [runs, setRuns] = useState(null) // local outputs
@@ -27,6 +29,16 @@ export default function TestRunner({ post, onChange }) {
     setBusy(true); setErr(''); setVerdict(null)
     const outs = await runTests(code, inputs)
     setRuns(outs)
+    if (mine) {
+      // Authors can read their own expected outputs, so grade locally and record nothing.
+      const { data: cases, error: tErr } = await supabase.from('post_tests').select('idx, expected').eq('post_id', post.id).order('idx')
+      setBusy(false)
+      if (tErr) { setErr(tErr.message); return }
+      const results = cases.map((c, i) => norm(c.expected) === norm(outs[i]?.out))
+      const passed = results.filter(Boolean).length
+      setVerdict({ results, passed, total: results.length, correct: passed === results.length, preview: true })
+      return
+    }
     const { data, error } = await supabase.rpc('submit_tests', {
       p_post_id: post.id, p_outputs: outs.map((o) => o.out), p_code: code,
     })
@@ -48,7 +60,7 @@ export default function TestRunner({ post, onChange }) {
       <CodeArea value={code} onChange={setCode} />
       <div className="draft-row"><span className="muted small">Autosaved on this device</span><button type="button" className="btn ghost small" onClick={resetCode}>Reset</button></div>
       <button type="button" className="btn primary wide" onClick={submit} disabled={busy || !inputs?.length}>
-        {busy ? 'Running tests…' : '▶ Run tests & submit'}
+        {busy ? 'Running tests…' : mine ? '▶ Try your own tests (not recorded)' : '▶ Run tests & submit'}
       </button>
       {err && <p className="error">{err}</p>}
       {verdict && (

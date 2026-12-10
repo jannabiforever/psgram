@@ -110,7 +110,7 @@ export default function Post({ post, me, liked, solved, following, onChange, con
       </div>
 
       {pad && <Scratchpad postId={post.id} />}
-      {!mine && !isSolved && post.kind === 'tests' && <TestRunner post={post} onChange={onChange} />}
+      {(mine || !isSolved) && post.kind === 'tests' && <TestRunner post={post} onChange={onChange} mine={mine} />}
       {!mine && !isSolved && post.kind !== 'tests' && (
         <form className="guess" onSubmit={check}>
           <input className="mono" placeholder="What does it print?" value={guess} onChange={(e) => setGuess(e.target.value)} />
